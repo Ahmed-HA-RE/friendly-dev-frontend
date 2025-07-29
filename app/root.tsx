@@ -42,7 +42,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
       </head>
       <body>
         <Navbar />
-        <main className='px-8 mt-8 container mx-auto'>{children}</main>
+        <main>{children}</main>
         <ScrollRestoration />
         <Scripts />
       </body>

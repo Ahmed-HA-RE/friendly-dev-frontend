@@ -87,6 +87,7 @@ const Navbar = () => {
               <NavLink
                 to='/'
                 className={({ isActive }) => (isActive ? active : base)}
+                onClick={() => setDropMenu(false)}
               >
                 home
               </NavLink>
@@ -95,6 +96,7 @@ const Navbar = () => {
               <NavLink
                 to='/projects'
                 className={({ isActive }) => (isActive ? active : base)}
+                onClick={() => setDropMenu(false)}
               >
                 projects
               </NavLink>
@@ -103,6 +105,7 @@ const Navbar = () => {
               <NavLink
                 to='/blog'
                 className={({ isActive }) => (isActive ? active : base)}
+                onClick={() => setDropMenu(false)}
               >
                 blog
               </NavLink>
@@ -111,6 +114,7 @@ const Navbar = () => {
               <NavLink
                 to='/about'
                 className={({ isActive }) => (isActive ? active : base)}
+                onClick={() => setDropMenu(false)}
               >
                 about
               </NavLink>
@@ -119,6 +123,7 @@ const Navbar = () => {
               <NavLink
                 to='/contact'
                 className={({ isActive }) => (isActive ? active : base)}
+                onClick={() => setDropMenu(false)}
               >
                 contact
               </NavLink>
