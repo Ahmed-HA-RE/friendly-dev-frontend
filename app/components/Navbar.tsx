@@ -1,8 +1,15 @@
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faLaptopCode } from '@fortawesome/free-solid-svg-icons';
+import {
+  faLaptopCode,
+  faBars,
+  faTimes,
+} from '@fortawesome/free-solid-svg-icons';
 import { NavLink } from 'react-router';
+import { useState } from 'react';
 
 const Navbar = () => {
+  const [dropMenu, setDropMenu] = useState(false);
+
   const base = 'hover:text-blue-400 transition duration-200 text-gray-300';
   const active = 'text-blue-400';
 
@@ -58,8 +65,67 @@ const Navbar = () => {
               </NavLink>
             </li>
           </ul>
+          <div className='md:hidden'>
+            <button
+              onClick={() => setDropMenu(!dropMenu)}
+              className='text-xl text-blue-400 cursor-pointer'
+            >
+              {!dropMenu ? (
+                <FontAwesomeIcon icon={faBars} />
+              ) : (
+                <FontAwesomeIcon icon={faTimes} />
+              )}
+            </button>
+          </div>
         </div>
       </div>
+      {/* mobile nav */}
+      {dropMenu && (
+        <div className='bg-gray-800 p-4  border-t border-t-gray-700 transition-all duration-200 overflow-hidden md:hidden '>
+          <ul className='flex flex-row justify-center items-center space-x-4 '>
+            <li className='capitalize  text-base'>
+              <NavLink
+                to='/'
+                className={({ isActive }) => (isActive ? active : base)}
+              >
+                home
+              </NavLink>
+            </li>
+            <li className='capitalize  text-base'>
+              <NavLink
+                to='/projects'
+                className={({ isActive }) => (isActive ? active : base)}
+              >
+                projects
+              </NavLink>
+            </li>
+            <li className='capitalize  text-base'>
+              <NavLink
+                to='/blog'
+                className={({ isActive }) => (isActive ? active : base)}
+              >
+                blog
+              </NavLink>
+            </li>
+            <li className='capitalize  text-base'>
+              <NavLink
+                to='/about'
+                className={({ isActive }) => (isActive ? active : base)}
+              >
+                about
+              </NavLink>
+            </li>
+            <li className='capitalize  text-base'>
+              <NavLink
+                to='/contact'
+                className={({ isActive }) => (isActive ? active : base)}
+              >
+                contact
+              </NavLink>
+            </li>
+          </ul>
+        </div>
+      )}
     </nav>
   );
 };
