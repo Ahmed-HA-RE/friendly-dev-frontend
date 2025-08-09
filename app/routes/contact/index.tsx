@@ -1,3 +1,10 @@
+import type { Route } from '../home/+types';
+export function meta({}: Route.MetaArgs) {
+  return [
+    { title: 'The Friendly Dev | Contact' },
+    { name: 'description', content: 'Portfolio Website' },
+  ];
+}
 const ContactPage = () => {
   return (
     <>

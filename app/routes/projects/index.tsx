@@ -5,6 +5,13 @@ import { type Projects } from '~/types/projects';
 import ProjectCard from '~/components/ProjectCard';
 import Pagination from '~/components/Pagination';
 
+export function meta({}: Route.MetaArgs) {
+  return [
+    { title: 'The Friendly Dev | Projects' },
+    { name: 'description', content: 'Portfolio Website' },
+  ];
+}
+
 export async function loader({
   request,
 }: Route.LoaderArgs): Promise<Projects[]> {
