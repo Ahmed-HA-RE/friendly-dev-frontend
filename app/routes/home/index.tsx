@@ -1,4 +1,9 @@
 import type { Route } from './+types/index';
+import type { Projects } from '~/types/projects';
+import FeaturedProjects from '~/components/FeaturedProjects';
+import axios from 'axios';
+
+const API_URL = import.meta.env.VITE_API_URL;
 
 export function meta({}: Route.MetaArgs) {
   return [
@@ -7,6 +12,21 @@ export function meta({}: Route.MetaArgs) {
   ];
 }
 
-export default function Home() {
-  return <>home</>;
+export async function loader({
+  request,
+}: Route.LoaderArgs): Promise<Projects[]> {
+  const data = await axios.get<Projects[]>(`${API_URL}/projects`);
+  return data.data;
 }
+
+const HomePage = ({ loaderData }: Route.ComponentProps) => {
+  const projects = loaderData;
+
+  return (
+    <>
+      <FeaturedProjects projects={projects} count={2} />
+    </>
+  );
+};
+
+export default HomePage;
