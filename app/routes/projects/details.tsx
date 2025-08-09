@@ -6,14 +6,14 @@ import { IoIosArrowDroprightCircle } from 'react-icons/io';
 import { Link } from 'react-router';
 import axios from 'axios';
 
+const API_URL = import.meta.env.VITE_API_URL;
+
 export async function loader({
   request,
   params,
 }: Route.LoaderArgs): Promise<Projects> {
   const id = params.id;
-  const data = await axios.get<Projects>(
-    `http://localhost:8000/projects/${id}`
-  );
+  const data = await axios.get<Projects>(`${API_URL}/projects/${id}`);
 
   const project: Projects = data.data;
 

@@ -6,6 +6,8 @@ import { type Projects } from '~/types/projects';
 import ProjectCard from '~/components/ProjectCard';
 import Pagination from '~/components/Pagination';
 
+const API_URL = import.meta.env.VITE_API_URL;
+
 export function meta({}: Route.MetaArgs) {
   return [
     { title: 'The Friendly Dev | Projects' },
@@ -16,7 +18,7 @@ export function meta({}: Route.MetaArgs) {
 export async function loader({
   request,
 }: Route.LoaderArgs): Promise<Projects[]> {
-  const data = await axios.get<Projects[]>('http://localhost:8000/projects');
+  const data = await axios.get<Projects[]>(`${API_URL}/projects`);
   return data.data;
 }
 
