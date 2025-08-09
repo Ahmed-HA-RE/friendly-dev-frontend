@@ -1,8 +1,9 @@
+import { useState } from 'react';
 import type { Route } from './+types/index';
 import axios from 'axios';
 import { type Projects } from '~/types/projects';
 import ProjectCard from '~/components/ProjectCard';
-import { useState } from 'react';
+import Pagination from '~/components/Pagination';
 
 export async function loader({
   request,
@@ -20,25 +21,7 @@ const ProjectPage = ({ loaderData }: Route.ComponentProps) => {
   const firstOfIndex = lastOfIndex - projectPerPage;
   const currentProjects = projects.slice(firstOfIndex, lastOfIndex);
 
-  function renderPagination() {
-    return (
-      <div className='flex flex-row justify-center gap-2 mt-8'>
-        {Array.from({ length: totalPages }, (_, i) => (
-          <button
-            className={`px-3 py-1 cursor-pointer rounded ${
-              currentPage === i + 1
-                ? 'bg-blue-700 text-white'
-                : 'bg-gray-700 text-gray-200'
-            }`}
-            onClick={() => setCurrentPage(i + 1)}
-            key={i + 1}
-          >
-            {i + 1}
-          </button>
-        ))}
-      </div>
-    );
-  }
+  function renderPagination() {}
 
   return (
     <>
@@ -48,7 +31,11 @@ const ProjectPage = ({ loaderData }: Route.ComponentProps) => {
           <ProjectCard key={project.id} project={project} />
         ))}
       </div>
-      {totalPages > 0 && renderPagination()}
+      <Pagination
+        currentPage={currentPage}
+        totalPages={totalPages}
+        setCurrentPage={setCurrentPage}
+      />
     </>
   );
 };
