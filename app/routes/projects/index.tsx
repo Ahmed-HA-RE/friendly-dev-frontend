@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import type { Route } from './+types/index';
 import axios from 'axios';
+import { motion, AnimatePresence } from 'framer-motion';
 import { type Projects } from '~/types/projects';
 import ProjectCard from '~/components/ProjectCard';
 import Pagination from '~/components/Pagination';
@@ -54,7 +55,7 @@ const ProjectPage = ({ loaderData }: Route.ComponentProps) => {
             <button
               className={`px-3 py-1 cursor-pointer rounded text-sm  ${
                 selectedCategory === category
-                  ? 'bg-blue-700 text-gray-300'
+                  ? 'bg-blue-700 text-white'
                   : 'bg-gray-700 text-white'
               }`}
               key={category}
@@ -66,11 +67,16 @@ const ProjectPage = ({ loaderData }: Route.ComponentProps) => {
         </div>
       )}
 
-      <div className='grid grid-cols-1 md:grid-cols-2 gap-6 items-center justify-center'>
-        {currentProjects.map((project) => (
-          <ProjectCard key={project.id} project={project} />
-        ))}
-      </div>
+      <AnimatePresence mode='wait'>
+        <motion.div className='grid grid-cols-1 md:grid-cols-2 gap-6 items-center justify-center'>
+          {currentProjects.map((project) => (
+            <motion.div key={project.id} layout>
+              <ProjectCard project={project} />
+            </motion.div>
+          ))}
+        </motion.div>
+      </AnimatePresence>
+
       <Pagination
         currentPage={currentPage}
         totalPages={totalPages}
