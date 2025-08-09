@@ -1,6 +1,7 @@
 import type { Route } from './+types/details';
 import type { Projects } from '~/types/projects';
 import { IoIosArrowDropleftCircle } from 'react-icons/io';
+import { IoIosArrowDroprightCircle } from 'react-icons/io';
 
 import { Link } from 'react-router';
 import axios from 'axios';
@@ -46,8 +47,18 @@ function ProjectDetailsPage({ loaderData }: Route.ComponentProps) {
             {project.title}
           </h1>
           <p className='text-gray-300 text-sm mb-4'>
-            {new Date(project.date).toLocaleDateString()} + {project.category}
+            {new Date(project.date).toLocaleDateString()} &#8729;{' '}
+            {project.category}
           </p>
+          <p className='text-gray-200 mb-6'>{project.description}</p>
+          <a
+            href={project.url}
+            className='inline-block text-white bg-blue-600 hover:bg-blue-700 px-6 py-2 rounded transition'
+            target='_blank'
+          >
+            View Live Site{' '}
+            <IoIosArrowDroprightCircle className='inline-block ml-1 mb-1 text-xl' />
+          </a>
         </div>
       </div>
     </>
