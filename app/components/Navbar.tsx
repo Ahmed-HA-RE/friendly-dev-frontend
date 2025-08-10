@@ -70,7 +70,12 @@ const Navbar = () => {
             onClick={() => setDropMenu(!dropMenu)}
             className='text-xl text-blue-400 cursor-pointer flex align-middle md:hidden justify-self-center'
           >
-            <Hamburger size={25} duration={0.7} />
+            <Hamburger
+              toggle={setDropMenu}
+              toggled={dropMenu}
+              size={25}
+              duration={0.7}
+            />
           </button>
         </div>
       </div>
