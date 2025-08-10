@@ -10,7 +10,7 @@ function FeaturedProjects({ projects, count = 2 }: FeaturedProjectsProps) {
   const featured = projects.filter((project) => project.featured);
 
   return (
-    <section>
+    <section className='px-8 mt-8 container mx-auto'>
       <h2 className='text-2xl font-bold mb-6 text-gray-200'>
         🌟 Featured Projects
       </h2>
