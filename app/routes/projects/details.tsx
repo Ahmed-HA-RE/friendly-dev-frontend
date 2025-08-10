@@ -25,7 +25,7 @@ function ProjectDetailsPage({ loaderData }: Route.ComponentProps) {
   const project = loaderData;
 
   return (
-    <>
+    <section className='container px-8 py-8'>
       <Link
         to='/projects'
         className='flex items-center text-blue-400 hover:text-blue-500 transition duration-200 mb-6'
@@ -61,7 +61,7 @@ function ProjectDetailsPage({ loaderData }: Route.ComponentProps) {
           </a>
         </div>
       </div>
-    </>
+    </section>
   );
 }
 

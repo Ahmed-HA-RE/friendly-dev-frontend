@@ -46,7 +46,7 @@ const ProjectPage = ({ loaderData }: Route.ComponentProps) => {
   const currentProjects = filteredCategories.slice(firstOfIndex, lastOfIndex);
 
   return (
-    <>
+    <section className='container mx-auto px-8 py-8'>
       <h2 className='text-3xl text-white font-bold mb-8'>🚀 Projects</h2>
 
       {/* categories buttons */}
@@ -84,7 +84,7 @@ const ProjectPage = ({ loaderData }: Route.ComponentProps) => {
         totalPages={totalPages}
         setCurrentPage={setCurrentPage}
       />
-    </>
+    </section>
   );
 };
 
