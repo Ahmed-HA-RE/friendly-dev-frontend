@@ -6,6 +6,7 @@ import {
 } from '@fortawesome/free-solid-svg-icons';
 import { NavLink } from 'react-router';
 import { useState } from 'react';
+import { Divide as Hamburger } from 'hamburger-react';
 
 const Navbar = () => {
   const [dropMenu, setDropMenu] = useState(false);
@@ -65,18 +66,12 @@ const Navbar = () => {
               </NavLink>
             </li>
           </ul>
-          <div className='md:hidden'>
-            <button
-              onClick={() => setDropMenu(!dropMenu)}
-              className='text-xl text-blue-400 cursor-pointer'
-            >
-              {!dropMenu ? (
-                <FontAwesomeIcon icon={faBars} />
-              ) : (
-                <FontAwesomeIcon icon={faTimes} />
-              )}
-            </button>
-          </div>
+          <button
+            onClick={() => setDropMenu(!dropMenu)}
+            className='text-xl text-blue-400 cursor-pointer flex align-middle md:hidden justify-self-center'
+          >
+            <Hamburger size={25} duration={0.7} />
+          </button>
         </div>
       </div>
       {/* mobile nav */}
