@@ -43,10 +43,10 @@ const Navbar = () => {
             </li>
             <li className='capitalize  text-sm'>
               <NavLink
-                to='/blog'
+                to='/blogs'
                 className={({ isActive }) => (isActive ? active : base)}
               >
-                blog
+                blogs
               </NavLink>
             </li>
             <li className='capitalize  text-sm'>
@@ -103,11 +103,11 @@ const Navbar = () => {
             </li>
             <li className='capitalize  text-base'>
               <NavLink
-                to='/blog'
+                to='/blogs'
                 className={({ isActive }) => (isActive ? active : base)}
                 onClick={() => setDropMenu(false)}
               >
-                blog
+                blogs
               </NavLink>
             </li>
             <li className='capitalize  text-base'>

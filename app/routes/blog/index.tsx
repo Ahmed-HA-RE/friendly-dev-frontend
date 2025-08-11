@@ -17,7 +17,7 @@ export function meta({}: Route.MetaArgs) {
 export async function loader({
   request,
 }: Route.LoaderArgs): Promise<BlogPosts[]> {
-  const data = await axios.get<BlogPosts[]>(`${API_URL}/posts`);
+  const data = await axios.get<BlogPosts[]>(`${API_URL}/blogs`);
   return data.data;
 }
 
