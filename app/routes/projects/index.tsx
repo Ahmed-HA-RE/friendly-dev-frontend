@@ -70,11 +70,16 @@ const ProjectPage = ({ loaderData }: Route.ComponentProps) => {
       )}
 
       <AnimatePresence mode='wait'>
-        <motion.div className='grid grid-cols-1 md:grid-cols-2 gap-6 items-center justify-center'>
+        <motion.div
+          key={currentPage + selectedCategory}
+          initial={{ x: 1800, opacity: 0 }}
+          animate={{ x: 0, opacity: 1 }}
+          exit={{ x: -1800, opacity: 0 }}
+          transition={{ duration: 0.7, ease: 'anticipate' }}
+          className='grid grid-cols-1 md:grid-cols-2 gap-6 items-center justify-center'
+        >
           {currentProjects.map((project) => (
-            <motion.div key={project.id} layout>
-              <ProjectCard project={project} />
-            </motion.div>
+            <ProjectCard key={project.id} project={project} />
           ))}
         </motion.div>
       </AnimatePresence>
