@@ -1,7 +1,9 @@
 import type { Route } from './+types';
 import type { BlogPosts } from '~/types/blogposts';
+import { Link } from 'react-router';
 
 import axios from 'axios';
+import PostCard from '~/components/PostCard';
 
 const API_URL = import.meta.env.VITE_API_URL;
 
@@ -28,14 +30,7 @@ const BlogPage = ({ loaderData }: Route.ComponentProps) => {
         <h2 className='text-3xl text-white font-bold mb-8'>📝 Blogs</h2>
 
         {posts.map((post) => (
-          <article key={post.slug} className='bg-gray-800 p-6 rounded-lg mb-4'>
-            <h3 className='text-2xl font-semibold text-blue-400'>
-              {post.title}
-            </h3>
-            <p className='text-sm text-gray-300'>
-              {new Date(post.date).toLocaleDateString()}
-            </p>
-          </article>
+          <PostCard key={post.slug} post={post} />
         ))}
       </div>
     </section>
