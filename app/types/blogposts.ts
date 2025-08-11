@@ -3,5 +3,5 @@ export type BlogPosts = {
   slug: string;
   title: string;
   excerpt: string;
-  data: string;
+  date: string;
 };
