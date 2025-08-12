@@ -4,6 +4,7 @@ import type { BlogPosts } from '~/types/blogposts';
 import Pagination from '~/components/Pagination';
 import axios from 'axios';
 import BlogCard from '~/components/BlogCard';
+import BlogFilter from '~/components/BlogFilter';
 import { motion, AnimatePresence } from 'framer-motion';
 
 const API_URL = import.meta.env.VITE_API_URL;
@@ -30,17 +31,33 @@ export async function loader({
 const BlogPage = ({ loaderData }: Route.ComponentProps) => {
   const { blogs } = loaderData;
 
-  const [currentPage, setCurrentPage] = useState(2);
+  const [currentPage, setCurrentPage] = useState<number>(1);
+  const [searchQuery, setSearchQuery] = useState<string>('');
+
+  const filteredBlogs = blogs.filter((blog) => {
+    const query =
+      blog.title.toLowerCase().includes(searchQuery) ||
+      blog.excerpt.toLowerCase().includes(searchQuery);
+    return query;
+  });
+
   const blogsPerPage = 2;
-  const totalPage = Math.ceil(blogs.length / blogsPerPage);
+  const totalPage = Math.ceil(filteredBlogs.length / blogsPerPage);
   const lastOfIndex = currentPage * blogsPerPage;
   const firstOfIndex = lastOfIndex - blogsPerPage;
-  const currentBlogs = blogs.slice(firstOfIndex, lastOfIndex);
+  const currentBlogs = filteredBlogs.slice(firstOfIndex, lastOfIndex);
 
   return (
     <section className='p-8'>
       <div className='max-w-3xl mx-auto p-6 bg-gray-900'>
         <h2 className='text-3xl text-white font-bold mb-8'>📝 Blogs</h2>
+        <BlogFilter
+          searchQuery={searchQuery}
+          setSearchQuery={(query) => {
+            setCurrentPage(1);
+            setSearchQuery(query);
+          }}
+        />
 
         <AnimatePresence mode='wait'>
           <motion.div
