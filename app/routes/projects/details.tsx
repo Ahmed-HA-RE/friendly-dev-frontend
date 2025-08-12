@@ -8,21 +8,24 @@ import axios from 'axios';
 
 const API_URL = import.meta.env.VITE_API_URL;
 
+type LoaderReturn = {
+  project: Projects;
+};
+
 export async function loader({
   request,
   params,
-}: Route.LoaderArgs): Promise<Projects> {
+}: Route.LoaderArgs): Promise<LoaderReturn> {
   const id = params.id;
-  const data = await axios.get<Projects>(`${API_URL}/projects/${id}`);
+  const data = await axios.get(`${API_URL}/projects/${id}`);
 
   const project: Projects = data.data;
 
-  console.log(project);
-  return project;
+  return { project };
 }
 
 function ProjectDetailsPage({ loaderData }: Route.ComponentProps) {
-  const project = loaderData;
+  const { project } = loaderData;
 
   return (
     <section className='container px-8 py-8'>

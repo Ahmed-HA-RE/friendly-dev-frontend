@@ -15,16 +15,21 @@ export function meta({}: Route.MetaArgs) {
   ];
 }
 
+type LoaderReturn = {
+  projects: Projects[];
+};
+
 export async function loader({
   request,
-}: Route.LoaderArgs): Promise<Projects[]> {
-  const data = await axios.get<Projects[]>(`${API_URL}/projects`);
-  return data.data;
+}: Route.LoaderArgs): Promise<LoaderReturn> {
+  const data = await axios.get(`${API_URL}/projects`);
+  const projects = data.data;
+  return { projects };
 }
 
 const ProjectPage = ({ loaderData }: Route.ComponentProps) => {
-  const projects = loaderData;
-  // States hooks
+  const { projects } = loaderData;
+  // State hooks
   const [currentPage, setCurrentPage] = useState<number>(1);
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
 
