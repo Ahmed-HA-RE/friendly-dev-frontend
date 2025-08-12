@@ -3,7 +3,6 @@ import type { Route } from './+types/details';
 import type { BlogPosts } from '~/types/blogposts';
 import axios from 'axios';
 import { Link } from 'react-router';
-import { FaLongArrowAltLeft } from 'react-icons/fa';
 import { LuArrowBigLeft } from 'react-icons/lu';
 
 const API_URL = import.meta.env.VITE_API_URL;
