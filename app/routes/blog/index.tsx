@@ -23,7 +23,7 @@ type loaderReturn = {
 export async function loader({
   request,
 }: Route.LoaderArgs): Promise<loaderReturn> {
-  const data = await axios.get(`${API_URL}/blogs`);
+  const data = await axios.get(`http://localhost:8000/blogs`);
   const blogs = data.data;
   return { blogs };
 }
