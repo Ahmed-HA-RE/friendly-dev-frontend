@@ -1,5 +1,6 @@
 export type Projects = {
   id: number;
+  documentId: string;
   title: string;
   description: string;
   image: string;

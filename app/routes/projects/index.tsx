@@ -2,7 +2,8 @@ import { useState } from 'react';
 import type { Route } from './+types/index';
 import axios from 'axios';
 import { motion, AnimatePresence } from 'framer-motion';
-import { type Projects } from '~/types/projects';
+import type { Projects } from '~/types/projects';
+import type { StrapiResponse, StrapiProjects } from '~/types/strapi';
 import ProjectCard from '~/components/ProjectCard';
 import Pagination from '~/components/Pagination';
 
@@ -22,13 +23,32 @@ type LoaderReturn = {
 export async function loader({
   request,
 }: Route.LoaderArgs): Promise<LoaderReturn> {
-  const data = await axios.get(`${API_URL}/projects`);
-  const projects = data.data;
+  const res = await axios.get<StrapiResponse<StrapiProjects>>(
+    `${API_URL}/projects?populate=*`
+  );
+  const projects = res.data.data.map((item) => {
+    return {
+      id: item.id,
+      title: item.title,
+      description: item.description,
+      documentId: item.documentId,
+      image: item.image?.url
+        ? `${import.meta.env.VITE_STRAPI_URL}${item.image.url}`
+        : '/images/no-image.png',
+      url: item.url,
+      date: item.date,
+      category: item.category,
+      featured: item.featured,
+    };
+  });
+
   return { projects };
 }
 
 const ProjectPage = ({ loaderData }: Route.ComponentProps) => {
   const { projects } = loaderData;
+
+  console.log(projects);
   // State hooks
   const [currentPage, setCurrentPage] = useState<number>(1);
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
