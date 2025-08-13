@@ -13,6 +13,13 @@ function BlogCard({ blog }: BlogCardProps) {
       <p className='text-sm text-gray-400 my-2'>
         {new Date(blog.date).toLocaleDateString()}
       </p>
+      {blog.image && (
+        <img
+          src={blog.image}
+          alt={blog.title}
+          className='w-full h-48 object-cover rounded mb-4'
+        />
+      )}
       <p className='text-gray-200 mb-4'>{blog.excerpt}</p>
       <Link
         className='text-blue-300 hover:text-blue-400 hover:underline transition duration-200 text-sm'
