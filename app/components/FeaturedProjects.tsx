@@ -6,8 +6,10 @@ type FeaturedProjectsProps = {
   count: number;
 };
 
-function FeaturedProjects({ projects, count = 2 }: FeaturedProjectsProps) {
-  const featured = projects.filter((project) => project.featured);
+function FeaturedProjects({ projects }: FeaturedProjectsProps) {
+  if (projects.length === 0) {
+    return null;
+  }
 
   return (
     <section className='px-6 mt-8 container mx-auto'>
@@ -15,7 +17,7 @@ function FeaturedProjects({ projects, count = 2 }: FeaturedProjectsProps) {
         🌟 Featured Projects
       </h2>
       <div className='grid grid-cols-1 md:grid-cols-2 gap-6'>
-        {featured.map((project) => (
+        {projects.map((project) => (
           <ProjectCard key={project.id} project={project} />
         ))}
       </div>

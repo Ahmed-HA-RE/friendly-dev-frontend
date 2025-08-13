@@ -1,6 +1,7 @@
 import type { Route } from './+types/index';
 import type { Projects } from '~/types/projects';
 import type { BlogPosts } from '~/types/blogposts';
+import type { StrapiProjects, StrapiResponse } from '~/types/strapi';
 import FeaturedProjects from '~/components/FeaturedProjects';
 import LatestBlog from '~/components/LatestPost';
 import AboutMe from '~/components/AboutMe';
@@ -21,17 +22,33 @@ type LoaderReturn = {
   blogs: BlogPosts[];
 };
 
-export async function loader({
-  request,
-}: Route.LoaderArgs): Promise<LoaderReturn> {
+export async function loader({ request }: Route.LoaderArgs) {
   try {
     const [projectsData, blogsData] = await Promise.all([
-      axios.get(`${API_URL}/projects`),
-      axios.get(`${API_URL}/blogs`),
+      axios.get<StrapiResponse<StrapiProjects>>(
+        `${API_URL}/projects?filters[featured][$eq]=true&populate=*`
+      ),
+      axios.get('http://localhost:8000/blogs'),
     ]);
 
-    const projects = projectsData.data;
+    const projectsArr = projectsData.data.data;
     const blogs = blogsData.data;
+
+    const projects = projectsArr.map((project) => {
+      return {
+        id: project.id,
+        title: project.title,
+        description: project.description,
+        documentId: project.documentId,
+        image: project.image?.url
+          ? `${import.meta.env.VITE_STRAPI_URL}${project.image.url}`
+          : '/images/no-image.png',
+        url: project.url,
+        date: project.date,
+        category: project.category,
+        featured: project.featured,
+      };
+    });
 
     return { projects, blogs };
   } catch (error) {
