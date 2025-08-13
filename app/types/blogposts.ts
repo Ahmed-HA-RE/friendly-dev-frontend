@@ -1,7 +1,8 @@
 export type BlogPosts = {
-  id: string;
+  id: number;
   slug: string;
   title: string;
   excerpt: string;
   date: string;
+  image: string;
 };

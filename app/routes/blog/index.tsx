@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import type { Route } from './+types';
 import type { BlogPosts } from '~/types/blogposts';
+import type { StrapiResponse, StrapiBlogs } from '~/types/strapi';
 import Pagination from '~/components/Pagination';
 import axios from 'axios';
 import BlogCard from '~/components/BlogCard';
@@ -23,8 +24,24 @@ type loaderReturn = {
 export async function loader({
   request,
 }: Route.LoaderArgs): Promise<loaderReturn> {
-  const data = await axios.get(`http://localhost:8000/blogs`);
-  const blogs = data.data;
+  const { data } = await axios.get<StrapiResponse<StrapiBlogs>>(
+    `${API_URL}/blogs?populate=image&sort=date:desc`
+  );
+  const blogs = data.data.map((blog) => {
+    console.log(blog);
+    return {
+      id: blog.id,
+      title: blog.title,
+      slug: blog.slug,
+      body: blog.body,
+      excerpt: blog.excerpt,
+      date: blog.date,
+      image: blog.image?.url
+        ? `${import.meta.env.VITE_STRAPI_URL}${blog.image.url}`
+        : '/images/no-image.png',
+    };
+  });
+
   return { blogs };
 }
 

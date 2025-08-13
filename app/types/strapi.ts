@@ -15,6 +15,10 @@ export type StrapiProjects = {
   documentId: string;
   title: string;
   description: string;
+  url: string;
+  date: string;
+  category: string;
+  featured: boolean;
   image?: {
     url?: string;
     formats?: {
@@ -24,8 +28,23 @@ export type StrapiProjects = {
       thumbnail?: ImageFormat;
     };
   };
-  url: string;
+};
+
+export type StrapiBlogs = {
+  id: number;
+  documentId: string;
+  title: string;
+  slug: string;
+  excerpt: string;
   date: string;
-  category: string;
-  featured: boolean;
+  body: string;
+  image?: {
+    url?: string;
+    formats?: {
+      large?: ImageFormat;
+      medium?: ImageFormat;
+      small?: ImageFormat;
+      thumbnail?: ImageFormat;
+    };
+  };
 };
