@@ -9,7 +9,7 @@ function ProjectCard({ project }: ProjectCardProps) {
   return (
     <Link
       className='hover:scale-105 transition-transform duration-300'
-      to={`/project/${project.id}`}
+      to={`/project/${project.documentId}`}
     >
       <div
         key={project.id}

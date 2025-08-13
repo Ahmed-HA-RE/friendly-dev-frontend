@@ -2,6 +2,7 @@ import type { Route } from './+types/details';
 import type { Projects } from '~/types/projects';
 import { IoIosArrowDropleftCircle } from 'react-icons/io';
 import { IoIosArrowDroprightCircle } from 'react-icons/io';
+import type { StrapiProjects, StrapiResponse } from '~/types/strapi';
 
 import { Link } from 'react-router';
 import axios from 'axios';
@@ -17,9 +18,25 @@ export async function loader({
   params,
 }: Route.LoaderArgs): Promise<LoaderReturn> {
   const id = params.id;
-  const data = await axios.get(`${API_URL}/projects/${id}`);
+  const { data: projectData } = await axios.get<StrapiResponse<StrapiProjects>>(
+    `${API_URL}/projects?filters[documentId][$eq]=${id}&populate=*`
+  );
 
-  const project: Projects = data.data;
+  const item = projectData.data[0];
+
+  const project = {
+    id: item.id,
+    title: item.title,
+    description: item.description,
+    documentId: item.documentId,
+    image: item.image?.url
+      ? `${import.meta.env.VITE_STRAPI_URL}${item.image.url}`
+      : '/images/no-image.png',
+    url: item.url,
+    date: item.date,
+    category: item.category,
+    featured: item.featured,
+  };
 
   return { project };
 }

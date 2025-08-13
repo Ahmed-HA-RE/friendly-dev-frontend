@@ -48,7 +48,6 @@ export async function loader({
 const ProjectPage = ({ loaderData }: Route.ComponentProps) => {
   const { projects } = loaderData;
 
-  console.log(projects);
   // State hooks
   const [currentPage, setCurrentPage] = useState<number>(1);
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
