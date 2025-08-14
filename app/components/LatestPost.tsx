@@ -7,17 +7,11 @@ type LatestPostProps = {
 };
 
 function LatestBlog({ blogs, limit = 3 }: LatestPostProps) {
-  const sorted = [...blogs].sort(
-    (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()
-  );
-
-  const latest = sorted.slice(0, limit);
-
   return (
     <section className='container mx-auto px-6 py-12'>
       <h2 className='text-2xl font-bold mb-6 text-white'>🆕 Latest Blogs</h2>
       <div className='grid sm:grid-cols-2 lg:grid-cols-3 gap-6 '>
-        {latest.map((blog) => (
+        {blogs.map((blog) => (
           <Link
             to={`/blog/${blog.slug}`}
             key={blog.slug}
