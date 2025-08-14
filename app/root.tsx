@@ -48,8 +48,9 @@ export default function App() {
 }
 
 export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
-  let message = 'Oops!';
-  let details = 'An unexpected error occurred.';
+  let message = 'Sorry!';
+  let details =
+    'We couldn’t load this page. Try refreshing or come back later.';
   let stack: string | undefined;
 
   if (isRouteErrorResponse(error)) {
