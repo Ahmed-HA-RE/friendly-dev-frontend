@@ -12,6 +12,13 @@ type LoaderReturn = {
   blog: BlogPosts;
 };
 
+export function meta({}: Route.MetaArgs) {
+  return [
+    { title: 'The Friendly Dev | Blog' },
+    { name: 'description', content: 'Portfolio Website' },
+  ];
+}
+
 export async function loader({
   request,
   params,

@@ -1,3 +1,12 @@
+import type { Route } from './+types';
+
+export function meta({}: Route.MetaArgs) {
+  return [
+    { title: 'The Friendly Dev | About' },
+    { name: 'description', content: 'Portfolio Website' },
+  ];
+}
+
 const AboutPage = () => {
   return (
     <section className='container mx-auto px-6 py-8'>
