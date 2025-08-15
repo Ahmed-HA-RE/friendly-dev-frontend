@@ -48,7 +48,7 @@ export async function loader({
       description: project.description,
       documentId: project.documentId,
       image: project.image?.url
-        ? `${import.meta.env.VITE_STRAPI_URL}${project.image.url}`
+        ? `${project.image.url}`
         : '/images/no-image.png',
       url: project.url,
       date: project.date,
@@ -66,9 +66,7 @@ export async function loader({
       body: blog.body,
       excerpt: blog.excerpt,
       date: blog.date,
-      image: blog.image?.url
-        ? `${import.meta.env.VITE_STRAPI_URL}${blog.image.url}`
-        : '/images/no-image.png',
+      image: blog.image?.url ? `${blog.image.url}` : '/images/no-image.png',
     };
   });
 

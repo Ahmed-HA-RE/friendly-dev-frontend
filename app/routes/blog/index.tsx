@@ -36,9 +36,7 @@ export async function loader({
       body: blog.body,
       excerpt: blog.excerpt,
       date: blog.date,
-      image: blog.image?.url
-        ? `${import.meta.env.VITE_STRAPI_URL}${blog.image.url}`
-        : '/images/no-image.png',
+      image: blog.image?.url ? `${blog.image.url}` : '/images/no-image.png',
     };
   });
 

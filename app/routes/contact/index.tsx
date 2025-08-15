@@ -1,37 +1,36 @@
 import type { Route } from './+types';
-import type { FormError } from '~/types/formerror';
-import { Form } from 'react-router';
+import { useState } from 'react';
 
-export async function action({ request }: Route.ActionArgs) {
-  const formData = await request.formData();
-  const name = formData.get('name') as string;
-  const email = formData.get('email') as string;
-  const subject = formData.get('subject') as string;
-  const message = formData.get('message') as string;
+// export async function action({ request }: Route.ActionArgs) {
+//   const formData = await request.formData();
+//   const name = formData.get('name') as string;
+//   const email = formData.get('email') as string;
+//   const subject = formData.get('subject') as string;
+//   const message = formData.get('message') as string;
 
-  const errors: FormError = {};
+//   const errors: FormError = {};
 
-  if (!name) errors.name = 'Name is required';
-  if (!email) {
-    errors.email = 'Email is required';
-  } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    errors.email = 'Invalid Email Format';
-  }
-  if (!subject) errors.subject = 'Subject is required';
-  if (!message) errors.message = 'Message is required';
+//   if (!name) errors.name = 'Name is required';
+//   if (!email) {
+//     errors.email = 'Email is required';
+//   } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+//     errors.email = 'Invalid Email Format';
+//   }
+//   if (!subject) errors.subject = 'Subject is required';
+//   if (!message) errors.message = 'Message is required';
 
-  if (Object.keys(errors).length > 0) {
-    return { errors };
-  }
+//   if (Object.keys(errors).length > 0) {
+//     return { errors };
+//   }
 
-  const data = {
-    name: name,
-    email: email,
-    subject: subject,
-    message: message,
-  };
-  return { message: 'Form submitted successfully', data };
-}
+//   const data = {
+//     name: name,
+//     email: email,
+//     subject: subject,
+//     message: message,
+//   };
+//   return { message: 'Form submitted successfully', data };
+// }
 
 export function meta({}: Route.MetaArgs) {
   return [
@@ -41,7 +40,10 @@ export function meta({}: Route.MetaArgs) {
 }
 
 const ContactPage = ({ actionData }: Route.ComponentProps) => {
-  const errors = actionData?.errors;
+  const [name, setName] = useState<string>('');
+  const [email, setEmail] = useState<string>('');
+  const [subject, setSubject] = useState<string>('');
+  const [message, setMessage] = useState<string>('');
 
   return (
     <section className='p-6 mt-2'>
@@ -50,13 +52,19 @@ const ContactPage = ({ actionData }: Route.ComponentProps) => {
           📬 Contact Me
         </h2>
 
-        {actionData?.message && (
-          <div className='my-8 text-center text-white bg-green-600 w-full rounded-lg py-3'>
-            <p>{actionData.message}</p>
-          </div>
-        )}
-
-        <Form method='post' className='space-y-6'>
+        <form
+          action='https://formspree.io/f/mqaljgge'
+          method='post'
+          className='space-y-6'
+          onSubmit={(e) => {
+            setTimeout(() => {
+              setName('');
+              setEmail('');
+              setSubject('');
+              setMessage('');
+            }, 1000);
+          }}
+        >
           <div>
             <label className='text-gray-300 inline-block mb-1' htmlFor='name'>
               Full Name
@@ -65,11 +73,10 @@ const ContactPage = ({ actionData }: Route.ComponentProps) => {
               type='text'
               name='name'
               id='name'
+              value={name}
+              onChange={(e) => setName(e.target.value)}
               className='w-full bg-gray-800 rounded-lg border border-gray-700 px-4 py-2'
             />
-            {errors?.name && (
-              <p className='text-sm mt-1 text-red-600'>{errors.name}</p>
-            )}
           </div>
           <div>
             <label className='text-gray-300 inline-block mb-1' htmlFor='email'>
@@ -79,11 +86,10 @@ const ContactPage = ({ actionData }: Route.ComponentProps) => {
               type='email'
               name='email'
               id='email'
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
               className='w-full bg-gray-800 rounded-lg border border-gray-700 px-4 py-2'
             />
-            {errors?.email && (
-              <p className='text-sm mt-1 text-red-600'>{errors.email}</p>
-            )}
           </div>
           <div>
             <label
@@ -96,11 +102,10 @@ const ContactPage = ({ actionData }: Route.ComponentProps) => {
               type='text'
               name='subject'
               id='subject'
+              value={subject}
+              onChange={(e) => setSubject(e.target.value)}
               className='w-full bg-gray-800 rounded-lg border border-gray-700 px-4 py-2'
             />
-            {errors?.subject && (
-              <p className='text-sm mt-1 text-red-600'>{errors.subject}</p>
-            )}
           </div>
           <div>
             <label
@@ -112,11 +117,10 @@ const ContactPage = ({ actionData }: Route.ComponentProps) => {
             <textarea
               name='message'
               id='message'
+              value={message}
+              onChange={(e) => setMessage(e.target.value)}
               className='w-full bg-gray-800 rounded-lg border border-gray-700 px-4 py-2 resize-none'
             ></textarea>
-            {errors?.message && (
-              <p className='text-sm mt-1 text-red-600'>{errors.message}</p>
-            )}
           </div>
           <button
             className='inline-block cursor-pointer w-full bg-blue-600 hover:bg-blue-700 text-white rounded-lg  text-center py-2'
@@ -124,7 +128,7 @@ const ContactPage = ({ actionData }: Route.ComponentProps) => {
           >
             Send Message
           </button>
-        </Form>
+        </form>
       </div>
     </section>
   );
