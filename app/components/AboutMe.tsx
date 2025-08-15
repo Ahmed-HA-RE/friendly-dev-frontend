@@ -7,7 +7,7 @@ function AboutMe() {
         <div className='flex flex-col md:flex-row items-center justify-start space-y-10 md:space-x-8 md:space-y-0'>
           <img
             className='w-32 h-32 object-cover rounded-full border-4 border-blue-500'
-            src={'./public/images/default_avatar.webp'}
+            src={'/images/default_avatar.webp'}
             alt='profile-pic'
           />
           <div>

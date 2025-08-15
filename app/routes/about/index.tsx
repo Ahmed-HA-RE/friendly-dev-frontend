@@ -15,7 +15,7 @@ const AboutPage = () => {
           {/* Image */}
           <img
             className='w-40 object-cover rounded-full  h-40 border-4 border-blue-500 '
-            src={'./public/images/default_avatar.webp'}
+            src={'/images/default_avatar.webp'}
             alt='profile-pic'
           />
 

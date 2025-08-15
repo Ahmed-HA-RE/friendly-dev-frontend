@@ -58,7 +58,6 @@ export async function loader({
   });
 
   const blogs = blogsArr.map((blog) => {
-    console.log(blog);
     return {
       id: blog.id,
       title: blog.title,
